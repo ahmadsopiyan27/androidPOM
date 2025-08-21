@@ -6,5 +6,5 @@ class AdminPage:
         self.driver = driver
 
     def check_admin_title(self):
-        check_admin_title =self.driver.find_element(AppiumBy.XPATH, '//android.widget.TextView[@text="Enter Admin"]').text
+        check_admin_title =self.driver.find_element(AppiumBy.XPATH,Locator.check_admin_title).text
         return check_admin_title
