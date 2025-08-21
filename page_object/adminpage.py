@@ -1,4 +1,5 @@
 from appium.webdriver.common.appiumby import AppiumBy
+from locators.admin import Locator
 
 class AdminPage:
     def __init__(self, driver):

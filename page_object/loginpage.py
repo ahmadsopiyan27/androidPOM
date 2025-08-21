@@ -1,4 +1,5 @@
 from appium.webdriver.common.appiumby import AppiumBy
+from locators.login import Locator
 
 
 class LoginPage:
@@ -6,10 +7,10 @@ class LoginPage:
         self.driver = driver
 
     def input_username(self):
-        self.driver.find_element(AppiumBy.ID, 'com.code2lead.kwad:id/Et4').send_keys('admin@gmail.com')
+        self.driver.find_element(AppiumBy.ID,Locator.input_username).send_keys('admin@gmail.com')
 
     def input_password(self):
-        self.driver.find_element(AppiumBy.ID, 'com.code2lead.kwad:id/Et5').send_keys('admin123')
+        self.driver.find_element(AppiumBy.ID,Locator.input_password).send_keys('admin123')
 
     def click_submit(self):
-        self.driver.find_element(AppiumBy.ID, 'com.code2lead.kwad:id/Btn3').click()
+        self.driver.find_element(AppiumBy.ID,Locator.submit_button).click()

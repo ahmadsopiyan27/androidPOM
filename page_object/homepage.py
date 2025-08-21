@@ -1,4 +1,5 @@
 from appium.webdriver.common.appiumby import AppiumBy
+from locators.home import locator
 
 
 class HomePage:
@@ -6,5 +7,5 @@ class HomePage:
         self.driver = driver
 
     def click_login_button(self):
-        self.driver.find_element(AppiumBy.ID, 'com.code2lead.kwad:id/Login').click() #login
+        self.driver.find_element(AppiumBy.ID,locator.login_button).click() #login
 
