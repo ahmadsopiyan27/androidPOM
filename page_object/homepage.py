@@ -1,11 +1,7 @@
-from appium.webdriver.common.appiumby import AppiumBy
-from locators.home import locator
+from locators.home import HomeLocators
+from page_object.base_page import BasePage
 
 
-class HomePage:
-    def __init__(self, driver):
-        self.driver = driver
-
+class HomePage(BasePage):
     def click_login_button(self):
-        self.driver.find_element(AppiumBy.ID,locator.login_button).click() #login
-
+        self.tap_id(HomeLocators.LOGIN_BUTTON)

@@ -1,2 +1,2 @@
-class Locator:
-    check_admin_title = '//android.widget.TextView[@text="Enter Admin"]'
+class AdminLocators:
+    TITLE = '//android.widget.TextView[@text="Enter Admin"]'

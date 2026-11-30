@@ -1,0 +1,32 @@
+name: Mobile Automation Quality Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate Python modules
+        run: python -m compileall -q config.py locators page_object tests
+
+      - name: Validate test collection
+        run: pytest --collect-only -q
+
+      - name: Explain device execution boundary
+        run: echo "E2E execution requires an Appium server and Android device or emulator."

@@ -1,16 +1,13 @@
-from appium.webdriver.common.appiumby import AppiumBy
-from locators.login import Locator
-from Data.input import Credential
+from config import config
+from locators.login import LoginLocators
+from page_object.base_page import BasePage
 
-class LoginPage:
-    def __init__(self, driver):
-        self.driver = driver
+class LoginPage(BasePage):
+    def input_username(self, username: str = config.username):
+        self.type_id(LoginLocators.USERNAME_INPUT, username)
 
-    def input_username(self):
-        self.driver.find_element(AppiumBy.ID,Locator.input_username).send_keys(Credential.username)
-
-    def input_password(self):
-        self.driver.find_element(AppiumBy.ID,Locator.input_password).send_keys(Credential.password)
+    def input_password(self, password: str = config.password):
+        self.type_id(LoginLocators.PASSWORD_INPUT, password)
 
     def click_submit(self):
-        self.driver.find_element(AppiumBy.ID,Locator.submit_button).click()
+        self.tap_id(LoginLocators.SUBMIT_BUTTON)
